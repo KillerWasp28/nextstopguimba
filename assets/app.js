@@ -1,5 +1,5 @@
 // =========================================================================
-// 1. ON-DEMAND HISTORY DATA LOADER (WITH IN-MEMORY CACHE)
+// 1. ON-DEMAND HISTORY DATA LOADER (data/barangays.json WITH CACHE)
 // =========================================================================
 let cachedHistoryData = null;
 
@@ -49,10 +49,10 @@ window.openHistory = async function (type) {
         if (!data) return;
 
         target.innerHTML = `
-            <article class="standard-history-view">
-                <h1 class="h2 fw-bold mb-3" style="color: var(--primary);">${data.title}</h1>
+            <article class="nsg-archive-article">
+                <h1 class="nsg-archive-title">${data.title}</h1>
                 <div class="my-4">
-                    <img src="${data.image}" alt="${data.title}" class="img-fluid rounded-4 shadow-sm w-100" style="max-height: 460px; object-fit: cover;" onerror="this.src='https://placehold.co/800x400?text=Image+Not+Found'">
+                    <img src="${data.image}" alt="${data.title}" class="nsg-archive-hero-img" onerror="this.src='https://placehold.co/800x400?text=Image+Not+Found'">
                 </div>
                 <div class="nsg-history-prose mt-4">${data.text}</div>
             </article>
@@ -69,8 +69,8 @@ window.openHistory = async function (type) {
         const initialBarangay = barangayNames[0];
 
         target.innerHTML = `
-            <h1 class="h2 fw-bold mb-4" style="color: var(--primary);">The History of 64 Barangays in Guimba</h1>
-            <div class="row g-4">
+            <h1 class="nsg-archive-title mb-4">The History of 64 Barangays in Guimba</h1>
+            <div class="row g-4 align-items-start">
                 <div class="col-lg-4">
                     <div class="sticky-lg-top" style="top: 88px;">
                         <label for="brgy-search-input" class="visually-hidden">Search Barangay</label>
@@ -79,10 +79,10 @@ window.openHistory = async function (type) {
                     </div>
                 </div>
                 <div class="col-lg-8">
-                    <article id="brgy-info-panel" class="p-3 p-md-4 border rounded-4">
-                        <h2 id="brgy-title" class="h3 fw-bold mb-3" style="color: var(--primary);">${initialBarangay}</h2>
+                    <article id="brgy-info-panel" class="nsg-archive-article p-3 p-md-4 border rounded-4">
+                        <h2 id="brgy-title" class="nsg-archive-title">${initialBarangay}</h2>
                         <div class="mb-4">
-                            <img id="brgy-img" src="${barangaysList[initialBarangay].img}" alt="${initialBarangay}" class="img-fluid rounded-3 shadow-sm w-100" style="max-height: 360px; object-fit: cover; cursor: zoom-in;" onclick="window.open(this.src, '_blank')" onerror="this.src='https://placehold.co/800x400?text=Image+Not+Found'">
+                            <img id="brgy-img" src="${barangaysList[initialBarangay].img}" alt="${initialBarangay}" class="nsg-archive-hero-img" style="cursor: zoom-in;" onclick="window.open(this.src, '_blank')" onerror="this.src='https://placehold.co/800x400?text=Image+Not+Found'">
                         </div>
                         <div id="brgy-text" class="nsg-history-prose">${barangaysList[initialBarangay].history}</div>
                     </article>
