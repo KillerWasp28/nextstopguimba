@@ -10,7 +10,7 @@ if (!is_string($file) || $file === '' || strpos($file, '..') !== false) {
 }
 
 $filename = basename($file);
-$baseDir  = realpath(__DIR__ . '/assets');
+$baseDir  = realpath(dirname(__DIR__) . '/assets');
 
 if ($baseDir === false) {
     http_response_code(500);
