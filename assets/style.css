@@ -1027,7 +1027,7 @@ img, video, svg {
 
 .nsg-archive-hero-img {
   width: 100%;
-  height: clamp(220px, 34vw, 420px);
+  /*height: clamp(220px, 34vw, 420px);*/
   object-fit: cover;
   border-radius: 16px;
   display: block;
